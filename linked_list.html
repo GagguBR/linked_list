@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Singly Linked List Visualizer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Poppins, sans-serif;
+    background: #eef1f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .main {
+    width: 650px;
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    text-align: center;
+  }
+
+  h2 { margin-bottom: 18px; font-size: 24px; }
+
+  input {
+    width: 45%;
+    padding: 10px;
+    border: 2px solid #222;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #222;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+    width: 160px;
+    transition: 0.2s;
+  }
+
+  button:hover { background: black; }
+
+  #list {
+    margin-top: 40px;
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .node {
+    padding: 12px 20px;
+    border: 2px solid #222;
+    border-radius: 8px;
+    background: white;
+    font-weight: 600;
+    font-size: 16px;
+    min-width: 70px;
+    opacity: 0;
+    transform: translateX(15px);
+    animation: fadeIn 0.3s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .pointer {
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .highlight {
+    transform: scale(1.15);
+    transition: 0.25s;
+  }
+
+  #msg {
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 17px;
+    color: darkred;
+    min-height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="main">
+  <h2>Singly Linked List Operations Visualizer</h2>
+
+  <input type="text" id="valueInput" placeholder="Enter node value">
+
+  <div>
+    <button onclick="addHead()">Add at Head</button>
+    <button onclick="addTail()">Add at Tail</button>
+    <button onclick="deleteNode()">Delete Node</button>
+    <button onclick="traverse()">Traverse List</button>
+  </div>
+
+  <div id="list"></div>
+  <div id="msg"></div>
+</div>
+
+<script>
+  let list = [];
+
+  const inputBox = document.getElementById("valueInput");
+  const listDiv = document.getElementById("list");
+  const msg = document.getElementById("msg");
+
+  function render() {
+    listDiv.innerHTML = "";
+    msg.textContent = "";
+
+    for (let i = 0; i < list.length; i++) {
+      let node = document.createElement("div");
+      node.className = "node";
+      node.textContent = list[i];
+      listDiv.appendChild(node);
+
+      if (i < list.length - 1) {
+        let arrow = document.createElement("div");
+        arrow.className = "pointer";
+        arrow.textContent = "→";
+        listDiv.appendChild(arrow);
+      }
+    }
+  }
+
+  function addHead() {
+    let val = inputBox.value.trim();
+    if (!val) {
+      msg.textContent = "⚠ Please enter a value!";
+      return;
+    }
+    list.unshift(val);
+    inputBox.value = "";
+    render();
+  }
+
+  function addTail() {
+    let val = inputBox.value.trim();
+    if (!val) {
+      msg.textContent = "⚠ Please enter a value!";
+      return;
+    }
+    list.push(val);
+    inputBox.value = "";
+    render();
+  }
+
+  function deleteNode() {
+    let val = inputBox.value.trim();
+    if (!val) {
+      msg.textContent = "⚠ Enter value to delete!";
+      return;
+    }
+    if (!list.includes(val)) {
+      msg.textContent = "⚠ Node not found!";
+      return;
+    }
+    list = list.filter(n => n !== val);
+    inputBox.value = "";
+    render();
+  }
+
+  async function traverse() {
+    if (list.length === 0) {
+      msg.textContent = "⚠ List is empty!";
+      return;
+    }
+
+    const nodes = document.querySelectorAll(".node");
+
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].classList.add("highlight");
+      await new Promise(r => setTimeout(r, 500));
+      nodes[i].classList.remove("highlight");
+    }
+  }
+
+  render();
+</script>
+
+</body>
+</html>
